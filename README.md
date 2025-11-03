@@ -1,93 +1,211 @@
-# OS Interactive Visualizer — Round Robin + LRU (Merged)
+# 🖥️ OS Concepts Visualizer
 
-## 📌 Project Description
+An interactive, browser-based simulation tool that visually demonstrates essential Operating System concepts:
 
-This project is a **web-based interactive Operating System simulator** designed to visualize and animate the combined behavior of:
+✅ Page Replacement Algorithms  
+✅ CPU Scheduling Algorithms  
 
-✅ **Round Robin CPU Scheduling** (Preemptive)  
-✅ **LRU Page Replacement** (Per-process or Global Memory Allocation)
-
-The goal of this tool is to help students clearly **understand the relationship between CPU scheduling delays and memory faults**, and how page loads affect process turnaround time.
-
-The simulator runs **completely offline** inside any modern web browser without server dependencies. It allows step-by-step execution and real-time monitoring of CPU, ready queue, context switching, memory frames, and page fault activity.
-
-This project satisfies the requirements of the Operating Systems course under **Process Management** and **Memory Management** visualization topics.
+Designed for students to learn through real-time animation, statistics, and step-by-step execution.
 
 ---
 
-## ✨ Feature Overview
+## 📌 Features
 
-### 🎛️ Interactive Controls
-- Play, Pause, Step Forward, Step Backward, Reset
-- Keyboard shortcuts for faster navigation
-- Adjustable animation speed
-
-### ⚙️ Simulation Customization
-- Configure **time quantum** for RR
-- Set **page load penalty** (blocking time after faults)
-- Choose **Per-Process** or **Global LRU** memory allocation
-- Custom process definitions:
-  - Arrival time
-  - CPU burst length
-  - Frame allocation
-  - Page reference sequences
-- Built-in sample presets (Small / Medium / High Contention)
-
-### 🎨 Real-Time Visual Animation
-- CPU activity display
-- Ready Queue updates on every tick
-- Memory frame tiles per process
-- **Eviction flash animation** for page replacement
-- Context-switch highlights
-
-### 📊 Live Execution Statistics
-- Current simulation time
-- Context switch count
-- Page Faults (global + per process)
-- Execution timeline events
-
-### 📤 Export Support
-- Export current canvas as **PNG**
-- Export event trace as **JSON**
-- Export event trace as **CSV** (for analysis)
+| Feature | Description |
+|--------|-------------|
+| Page Replacement Visualizer | FIFO, LRU, Optimal algorithms |
+| CPU Scheduling Visualizer | FCFS & Round Robin with time quantum |
+| Full Animation | Step-wise playback with color-coded highlights |
+| Statistics Panel | Page hits, faults, turnaround time, waiting time |
+| Export Options | PNG snapshots, CSV & JSON data exports |
+| Offline Support | Runs fully in browser; no server needed |
 
 ---
 
-## 🚀 How to Run
-1. Download and open `index.html`
-2. Run directly in browser — **No installation required**
-3. Start simulation using controls on left panel
+## ✅ System Requirements
+
+| Component | Requirement |
+|----------|-------------|
+| Operating System | Windows / macOS / Linux |
+| Browser | Chrome 90+, Edge 90+, Firefox Latest, Safari Latest |
+| JavaScript | Must be enabled |
+| Screen Size | ≥ 1280×720 recommended |
+| Internet | ❌ Not required |
 
 ---
 
-## 🧠 Learning Outcomes
-Students can understand:
-- RR scheduling flow and queue behavior
-- How page faults interrupt CPU execution
-- LRU decision-making for memory eviction
-- Performance effects of changing quantum + frames
-- CPU–Memory interdependency in multitasking OS
+## 🚀 Getting Started
+
+1️⃣ Download/open **os.html**  
+2️⃣ Choose simulation type:
+- Page Replacement ✅
+- CPU Scheduling ✅  
+
+3️⃣ Enter required inputs  
+4️⃣ Click **Initialize Simulation**  
+5️⃣ Control simulation using the playback panel
 
 ---
 
-## ✅ Technology Stack
-| Component | Technology |
-|----------|------------|
-| Interface + Logic | HTML5, CSS3, JavaScript (ES6+) |
-| Animation | Canvas API |
-| Dependencies | ✅ None |
-| Platform | Cross-browser (Chrome, Edge, Firefox, Safari) |
+## 🔄 OS Concepts Covered
+
+### 📌 Page Replacement
+Algorithms supported:
+- FIFO
+- LRU
+- Optimal
+
+Required Inputs:
+- Frame Count (1–5)
+- Page Request String (comma-separated)
+
+Example:
+```
+Frames: 3
+Pages: 7,0,1,2,0,3,0,4,2,3,0,3,2
+```
 
 ---
 
-## 📝 Author Details
-**Name:** *Your Name*  
-**Course:** Operating Systems Laboratory  
-**Institution:** *Your College/University Name*  
-**Year/Semester:** *YYYY*  
+### ⏱ CPU Scheduling
+Algorithms supported:
+- FCFS (Non-preemptive)
+- Round Robin (Preemptive)
+
+Required Inputs:
+- Arrival & Burst Time per process
+- Time Quantum (only for RR)
+
+Example format:
+```
+0,5
+1,3
+2,8
+3,6
+```
 
 ---
 
-> This interactive platform provides a more intuitive and visual interpretation of OS concepts than static theoretical explanations, making learning more engaging and practical.
+## 🎮 Controls
+
+| Control | Action |
+|--------|--------|
+| ▶ Next | Move one animation step forward |
+| ◀ Back | Go to previous step |
+| ⏮ Start | Go to first step |
+| ⏭ End | Go to last step |
+| ⏸ / ▶ | Auto-play / pause |
+| Speed Slider | Adjust execution speed |
+| Reset | Clear everything and restart |
+
+Keyboard shortcuts:
+| Key | Action |
+|----|--------|
+| → | Next |
+| ← | Back |
+| Space | Pause/Play |
+| Home | First step |
+| End | Final step |
+| R | Reset |
 
 ---
+
+## 🎨 Color Coding
+
+### 🧩 Page Replacement Mode
+| Color | Meaning |
+|------|---------|
+| 🟩 Light Green | HIT — Page exists in memory |
+| 🟥 Light Red | MISS + Replacement happened |
+| 🟦 Blue/Violet | Page currently in frame |
+| ⚪ White | Empty frame |
+| 🟨 Yellow Border | Current page being referenced |
+| ✓ / ✗ Icons | HIT / MISS indicator |
+
+---
+
+### ⏱ CPU Scheduling Mode
+| Color | Meaning |
+|------|---------|
+| 🟩 Green | Running process |
+| 🟨 Yellow | Ready/waiting process |
+| 🔵 Blue | Current timeline animation |
+| 🟪 Purple | Process segment in Gantt chart |
+| ⚪ Gray | Idle period or completed |
+
+---
+
+## 📊 Output
+
+### Page Replacement
+- Frame-by-frame visualization
+- Live HIT / MISS count
+- Hit ratio & fault ratio
+
+### CPU Scheduling
+- Auto-generated Gantt chart
+- Waiting time & turnaround time (average)
+- Execution timeline updates
+
+---
+
+## 📤 Export Options
+
+| Format | Use |
+|-------|----|
+| PNG | Visualization snapshot |
+| JSON | Full state & stats — debugging/analysis |
+| CSV | Useful for assignment reports & Excel |
+
+Timestamps added to export filenames ✅
+
+---
+
+## ❗ Error Handling
+- Invalid numbers or empty input triggers highlighted warnings
+- Frames > 5 not allowed
+- RR mode requires time quantum
+- Incorrect process input format prompts correction
+
+---
+
+## 🧩 Educational Usage
+Great for:
+- Assignments ✅
+- Lab demos ✅
+- Mini-projects ✅
+- Viva presentations ✅
+
+Helps students learn:
+- Memory management in paging
+- Scheduling behavior with time progression
+- Performance interpretation using statistics
+
+---
+
+## 👨‍💻 Tech Stack
+
+| Component | Choice |
+|----------|--------|
+| Frontend | HTML5, CSS3, JavaScript (ES6) |
+| Visualization | Canvas & DOM animations |
+| Frameworks | ❌ None |
+| Backend | ❌ None |
+
+Runs fully offline ✅
+
+---
+
+## 📌 How to Contribute
+
+1. Fork project  
+2. Create feature branch  
+3. Commit improvements  
+4. Open a Pull Request 🚀
+
+---
+
+## 🏆 Authors & Credits
+
+Developed as a practical educational tool for OS hands-on visualization and animation learning.
+
