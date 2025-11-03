@@ -1,0 +1,2428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OS Concepts Visualizer - Educational Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #e8f4f8 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #2c3e50;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 25px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #6366f1;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 1.1em;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 25px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+
+        .canvas-container {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 25px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #6366f1;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: #6366f1;
+            border-radius: 2px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #475569;
+            font-size: 0.95em;
+            font-weight: 500;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px 14px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+            background: white;
+        }
+
+        input.error, textarea.error {
+            border-color: #ef4444;
+            background-color: #fef2f2;
+        }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.85em;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        textarea {
+            resize: vertical;
+            font-family: 'Courier New', monospace;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #ec4899 0%, #f472b6 100%);
+            margin-top: 10px;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(236, 72, 153, 0.4);
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .control-btn {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .control-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .speed-control input[type="range"] {
+            flex: 1;
+        }
+
+        .play-pause-btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+        }
+
+        canvas {
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .stats-panel {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            margin-top: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            padding: 15px;
+            border-radius: 12px;
+            border-left: 4px solid #0ea5e9;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #0369a1;
+        }
+
+        .export-section {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .export-btn {
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.4);
+        }
+
+        .step-indicator {
+            text-align: center;
+            padding: 10px;
+            background: linear-gradient(135deg, #ddd6fe 0%, #e9d5ff 100%);
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #6b21a8;
+        }
+
+        .help-text {
+            font-size: 0.85em;
+            color: #64748b;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            cursor: help;
+            margin-left: 5px;
+        }
+
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 250px;
+            background-color: #1e293b;
+            color: #fff;
+            text-align: left;
+            border-radius: 8px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 0.85em;
+            line-height: 1.4;
+        }
+
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f4f6;
+            border-top: 4px solid #6366f1;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .controls {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+            
+            .export-section {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation classes for smooth transitions */
+        .highlight-new {
+            animation: highlightPulse 0.6s ease-in-out;
+        }
+
+        @keyframes highlightPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); box-shadow: 0 0 20px rgba(99, 102, 241, 0.5); }
+        }
+
+        .slide-in {
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖥️ Operating System Concepts Visualizer</h1>
+            <p class="subtitle">Interactive Educational Tool for Page Replacement & CPU Scheduling Algorithms</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar with Input Controls -->
+            <div class="sidebar">
+                <!-- Algorithm Selection Section -->
+                <div class="section">
+                    <div class="section-title">
+                        Algorithm Selection
+                        <span class="tooltip">ℹ️
+                            <span class="tooltiptext">Choose between Page Replacement algorithms (memory management) or CPU Scheduling algorithms (process management)</span>
+                        </span>
+                    </div>
+                    <div class="input-group">
+                        <label for="algorithmType">Algorithm Type</label>
+                        <select id="algorithmType" aria-label="Select algorithm type">
+                            <option value="page">Page Replacement</option>
+                            <option value="cpu">CPU Scheduling</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Page Replacement Algorithm Selection -->
+                    <div class="input-group" id="pageAlgoGroup">
+                        <label for="pageAlgorithm">
+                            Page Replacement Algorithm
+                            <span class="tooltip">ℹ️
+                                <span class="tooltiptext">
+                                    <strong>FIFO:</strong> Replaces oldest page<br>
+                                    <strong>LRU:</strong> Replaces least recently used<br>
+                                    <strong>Optimal:</strong> Replaces page used farthest in future
+                                </span>
+                            </span>
+                        </label>
+                        <select id="pageAlgorithm" aria-label="Select page replacement algorithm">
+                            <option value="fifo">FIFO (First In First Out)</option>
+                            <option value="lru">LRU (Least Recently Used)</option>
+                            <option value="optimal">Optimal</option>
+                        </select>
+                    </div>
+                    
+                    <!-- CPU Scheduling Algorithm Selection -->
+                    <div class="input-group" id="cpuAlgoGroup" style="display: none;">
+                        <label for="cpuAlgorithm">
+                            CPU Scheduling Algorithm
+                            <span class="tooltip">ℹ️
+                                <span class="tooltiptext">
+                                    <strong>FCFS:</strong> Non-preemptive, processes in arrival order<br>
+                                    <strong>Round Robin:</strong> Preemptive, each process gets fixed time quantum
+                                </span>
+                            </span>
+                        </label>
+                        <select id="cpuAlgorithm" aria-label="Select CPU scheduling algorithm">
+                            <option value="fcfs">FCFS (First Come First Serve)</option>
+                            <option value="roundrobin">Round Robin</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Page Replacement Parameters -->
+                <div class="section" id="pageInputs">
+                    <div class="section-title">Page Replacement Parameters</div>
+                    <div class="input-group">
+                        <label for="frameCount">Number of Frames (1-5)</label>
+                        <input type="number" id="frameCount" min="1" max="5" value="3" 
+                               aria-label="Number of memory frames">
+                        <div class="error-message" id="frameCountError">Please enter a number between 1 and 5</div>
+                    </div>
+                    <div class="input-group">
+                        <label for="pageSequence">Page Reference String</label>
+                        <textarea id="pageSequence" rows="3" 
+                                  placeholder="e.g., 7,0,1,2,0,3,0,4,2,3,0,3,2"
+                                  aria-label="Page reference sequence">7,0,1,2,0,3,0,4,2,3,0,3,2</textarea>
+                        <div class="help-text">Comma-separated page numbers (e.g., 1,2,3,4)</div>
+                        <div class="error-message" id="pageSequenceError">Please enter valid page numbers separated by commas</div>
+                    </div>
+                </div>
+
+                <!-- CPU Scheduling Parameters -->
+                <div class="section" id="cpuInputs" style="display: none;">
+                    <div class="section-title">CPU Scheduling Parameters</div>
+                    <div class="input-group" id="quantumGroup" style="display: none;">
+                        <label for="timeQuantum">
+                            Time Quantum
+                            <span class="tooltip">ℹ️
+                                <span class="tooltiptext">The maximum time slice each process gets before switching (typically 1-10 units)</span>
+                            </span>
+                        </label>
+                        <input type="number" id="timeQuantum" min="1" value="2" 
+                               aria-label="Time quantum for Round Robin">
+                        <div class="error-message" id="quantumError">Please enter a positive number</div>
+                    </div>
+                    <div class="input-group">
+                        <label for="processInput">Processes (Arrival,Burst per line)</label>
+                        <textarea id="processInput" rows="5" 
+                                  placeholder="0,5&#10;1,3&#10;2,8&#10;3,6"
+                                  aria-label="Process arrival and burst times">0,5
+1,3
+2,8
+3,6</textarea>
+                        <div class="help-text">Format: ArrivalTime,BurstTime (one per line)</div>
+                        <div class="error-message" id="processInputError">Please enter valid process data (e.g., 0,5)</div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <button class="btn-primary" onclick="initializeSimulation()" aria-label="Initialize simulation">
+                    Initialize Simulation
+                </button>
+                <button class="btn-secondary" onclick="resetSimulation()" aria-label="Reset simulation">
+                    Reset
+                </button>
+                
+                <!-- Loading Indicator -->
+                <div class="loading" id="loadingIndicator">
+                    <div class="spinner"></div>
+                    <p>Initializing simulation...</p>
+                </div>
+            </div>
+
+            <!-- Main Canvas Area -->
+            <div class="canvas-container">
+                <div class="step-indicator" id="stepIndicator">Configure parameters and click Initialize</div>
+                
+                <!-- Playback Controls -->
+                <div class="controls">
+                    <button class="control-btn" onclick="stepBackward()" id="btnBack" disabled 
+                            aria-label="Step backward">◀ Back</button>
+                    <button class="control-btn" onclick="stepForward()" id="btnNext" disabled 
+                            aria-label="Step forward">Next ▶</button>
+                    <button class="control-btn" onclick="jumpToStart()" id="btnStart" disabled 
+                            aria-label="Jump to start">⏮ Start</button>
+                    <button class="control-btn" onclick="jumpToEnd()" id="btnEnd" disabled 
+                            aria-label="Jump to end">End ⏭</button>
+                </div>
+
+                <!-- Speed Control and Auto-play -->
+                <div class="speed-control">
+                    <button class="control-btn play-pause-btn" onclick="toggleAutoPlay()" 
+                            id="btnPlayPause" disabled style="width: 120px;" aria-label="Play/Pause auto-play">
+                        ▶ Play
+                    </button>
+                    <label>Speed:</label>
+                    <input type="range" id="speedControl" min="1" max="10" value="5" 
+                           aria-label="Animation speed control">
+                    <span id="speedValue">5</span>
+                </div>
+
+                <!-- Visualization Canvas -->
+                <canvas id="mainCanvas" width="1000" height="600" aria-label="Visualization canvas"></canvas>
+
+                <!-- Export Options -->
+                <div class="export-section">
+                    <button class="export-btn" onclick="exportPNG()" aria-label="Export as PNG">
+                        📸 Export PNG
+                    </button>
+                    <button class="export-btn" onclick="exportJSON()" aria-label="Export as JSON">
+                        📄 Export JSON
+                    </button>
+                    <button class="export-btn" onclick="exportCSV()" aria-label="Export as CSV">
+                        📊 Export CSV
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Panel -->
+        <div class="stats-panel" id="statsPanel" style="display: none;">
+            <div class="section-title">Performance Statistics</div>
+            <div class="stats-grid" id="statsGrid"></div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * OS Concepts Visualizer - Main Application
+         * 
+         * This application provides interactive visualizations for:
+         * 1. Page Replacement Algorithms (FIFO, LRU, Optimal)
+         * 2. CPU Scheduling Algorithms (FCFS, Round Robin)
+         * 
+         * Architecture:
+         * - State Management: Global currentState object
+         * - Simulation Classes: PageReplacementSimulator, CPUScheduler
+         * - Rendering: Canvas-based visualization with smooth animations
+         * - Controls: Step-by-step navigation with auto-play support
+         */
+
+        // ============================================================================
+        // GLOBAL STATE AND CONFIGURATION
+        // ============================================================================
+
+        /**
+         * Global application state
+         * Maintains all simulation data and current visualization state
+         */
+        let currentState = {
+            type: null,              // 'page' or 'cpu'
+            algorithm: null,         // Specific algorithm being used
+            steps: [],               // Array of simulation steps
+            currentStep: 0,          // Current step index
+            stats: {},               // Performance statistics
+            initialized: false,      // Whether simulation is ready
+            isPlaying: false,        // Auto-play state
+            playInterval: null       // Auto-play interval handle
+        };
+
+        // Canvas context for rendering
+        const canvas = document.getElementById('mainCanvas');
+        const ctx = canvas.getContext('2d');
+
+        /**
+         * Color palette for consistent theming
+         * Used throughout the visualization
+         */
+        const colors = {
+            primary: '#6366f1',
+            secondary: '#8b5cf6',
+            accent: '#ec4899',
+            success: '#10b981',
+            warning: '#f59e0b',
+            info: '#0ea5e9',
+            hit: '#bbf7d0',
+            miss: '#fecaca',
+            frame: '#e0e7ff',
+            process: '#ddd6fe',
+            running: '#86efac',
+            waiting: '#fef08a',
+            completed: '#cbd5e1',
+            text: '#2c3e50',
+            lightText: '#64748b'
+        };
+
+        // Animation timing for smooth transitions
+        let animationProgress = 0;
+        let isAnimating = false;
+
+        // ============================================================================
+        // UI EVENT LISTENERS AND INPUT VALIDATION
+        // ============================================================================
+
+        /**
+         * Algorithm type change handler
+         * Switches between page replacement and CPU scheduling interfaces
+         */
+        document.getElementById('algorithmType').addEventListener('change', function() {
+            const isPage = this.value === 'page';
+            document.getElementById('pageAlgoGroup').style.display = isPage ? 'block' : 'none';
+            document.getElementById('cpuAlgoGroup').style.display = isPage ? 'none' : 'block';
+            document.getElementById('pageInputs').style.display = isPage ? 'block' : 'none';
+            document.getElementById('cpuInputs').style.display = isPage ? 'none' : 'block';
+            
+            // Clear any existing errors
+            clearAllErrors();
+        });
+
+        /**
+         * CPU algorithm change handler
+         * Shows/hides time quantum input for Round Robin
+         */
+        document.getElementById('cpuAlgorithm').addEventListener('change', function() {
+            document.getElementById('quantumGroup').style.display = 
+                this.value === 'roundrobin' ? 'block' : 'none';
+        });
+
+        /**
+         * Speed control handler
+         * Updates display and adjusts auto-play speed if active
+         */
+        document.getElementById('speedControl').addEventListener('input', function() {
+            document.getElementById('speedValue').textContent = this.value;
+            
+            // Update auto-play speed if currently playing
+            if (currentState.isPlaying) {
+                stopAutoPlay();
+                startAutoPlay();
+            }
+        });
+
+        /**
+         * Input validation handlers
+         * Provides real-time feedback on user input
+         */
+        document.getElementById('frameCount').addEventListener('input', function() {
+            validateFrameCount();
+        });
+
+        document.getElementById('pageSequence').addEventListener('input', function() {
+            validatePageSequence();
+        });
+
+        document.getElementById('timeQuantum').addEventListener('input', function() {
+            validateTimeQuantum();
+        });
+
+        document.getElementById('processInput').addEventListener('input', function() {
+            validateProcessInput();
+        });
+
+        // ============================================================================
+        // VALIDATION FUNCTIONS
+        // ============================================================================
+
+        /**
+         * Validates frame count input
+         * @returns {boolean} True if valid
+         */
+        function validateFrameCount() {
+            const input = document.getElementById('frameCount');
+            const error = document.getElementById('frameCountError');
+            const value = parseInt(input.value);
+            
+            if (isNaN(value) || value < 1 || value > 5) {
+                input.classList.add('error');
+                error.classList.add('show');
+                return false;
+            }
+            
+            input.classList.remove('error');
+            error.classList.remove('show');
+            return true;
+        }
+
+        /**
+         * Validates page reference sequence
+         * @returns {boolean} True if valid
+         */
+        function validatePageSequence() {
+            const input = document.getElementById('pageSequence');
+            const error = document.getElementById('pageSequenceError');
+            const value = input.value.trim();
+            
+            if (!value) {
+                input.classList.add('error');
+                error.textContent = 'Page sequence cannot be empty';
+                error.classList.add('show');
+                return false;
+            }
+            
+            const pages = value.split(',').map(p => p.trim());
+            const allValid = pages.every(p => !isNaN(parseInt(p)) && parseInt(p) >= 0);
+            
+            if (!allValid) {
+                input.classList.add('error');
+                error.textContent = 'Please enter valid positive numbers separated by commas';
+                error.classList.add('show');
+                return false;
+            }
+            
+            input.classList.remove('error');
+            error.classList.remove('show');
+            return true;
+        }
+
+        /**
+         * Validates time quantum input
+         * @returns {boolean} True if valid
+         */
+        function validateTimeQuantum() {
+            const input = document.getElementById('timeQuantum');
+            const error = document.getElementById('quantumError');
+            const value = parseInt(input.value);
+            
+            if (isNaN(value) || value < 1) {
+                input.classList.add('error');
+                error.classList.add('show');
+                return false;
+            }
+            
+            input.classList.remove('error');
+            error.classList.remove('show');
+            return true;
+        }
+
+        /**
+         * Validates process input format
+         * @returns {boolean} True if valid
+         */
+        function validateProcessInput() {
+            const input = document.getElementById('processInput');
+            const error = document.getElementById('processInputError');
+            const value = input.value.trim();
+            
+            if (!value) {
+                input.classList.add('error');
+                error.textContent = 'Process input cannot be empty';
+                error.classList.add('show');
+                return false;
+            }
+            
+            const lines = value.split('\n');
+            const allValid = lines.every(line => {
+                const parts = line.trim().split(',');
+                if (parts.length !== 2) return false;
+                const arrival = parseInt(parts[0]);
+                const burst = parseInt(parts[1]);
+                return !isNaN(arrival) && !isNaN(burst) && arrival >= 0 && burst > 0;
+            });
+            
+            if (!allValid) {
+                input.classList.add('error');
+                error.textContent = 'Each line must be: ArrivalTime,BurstTime (e.g., 0,5)';
+                error.classList.add('show');
+                return false;
+            }
+            
+            input.classList.remove('error');
+            error.classList.remove('show');
+            return true;
+        }
+
+        /**
+         * Clears all error messages
+         */
+        function clearAllErrors() {
+            document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+            document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+        }
+
+        // ============================================================================
+        // PAGE REPLACEMENT SIMULATOR CLASS
+        // ============================================================================
+
+        /**
+         * Simulates page replacement algorithms
+         * Generates step-by-step execution trace with statistics
+         */
+        class PageReplacementSimulator {
+            /**
+             * @param {number} frames - Number of memory frames
+             * @param {Array<number>} pageSequence - Sequence of page references
+             * @param {string} algorithm - Algorithm type ('fifo', 'lru', 'optimal')
+             */
+            constructor(frames, pageSequence, algorithm) {
+                this.frames = frames;
+                this.pageSequence = pageSequence;
+                this.algorithm = algorithm;
+                this.steps = [];
+            }
+
+            /**
+             * Main simulation entry point
+             * @returns {Object} Simulation results with steps and statistics
+             */
+            simulate() {
+                try {
+                    switch(this.algorithm) {
+                        case 'fifo': return this.simulateFIFO();
+                        case 'lru': return this.simulateLRU();
+                        case 'optimal': return this.simulateOptimal();
+                        default: throw new Error('Unknown algorithm');
+                    }
+                } catch (error) {
+                    console.error('Simulation error:', error);
+                    throw error;
+                }
+            }
+
+            /**
+             * FIFO (First In First Out) Algorithm
+             * Replaces the oldest page in memory
+             * @returns {Object} Simulation results
+             */
+            simulateFIFO() {
+                const memory = [];
+                const queue = [];  // Tracks insertion order
+                let pageFaults = 0;
+                let pageHits = 0;
+
+                // Initial step
+                this.steps.push({
+                    type: 'start',
+                    memory: [],
+                    page: null,
+                    hit: false,
+                    pageFaults: 0,
+                    pageHits: 0,
+                    message: 'Starting FIFO Algorithm - Replaces oldest page first'
+                });
+
+                // Process each page reference
+                this.pageSequence.forEach((page, idx) => {
+                    const memBefore = [...memory];
+                    let hit = false;
+                    let replacedPage = null;
+
+                    // Check if page already in memory (Page Hit)
+                    if (memory.includes(page)) {
+                        hit = true;
+                        pageHits++;
+                    } else {
+                        // Page Fault - need to load page
+                        pageFaults++;
+                        
+                        if (memory.length < this.frames) {
+                            // Free frame available - simple insertion
+                            memory.push(page);
+                            queue.push(page);
+                        } else {
+                            // No free frames - replace oldest page
+                            replacedPage = queue.shift();
+                            const idx = memory.indexOf(replacedPage);
+                            memory[idx] = page;
+                            queue.push(page);
+                        }
+                    }
+
+                    // Record this step
+                    this.steps.push({
+                        type: 'step',
+                        stepNumber: idx + 1,
+                        memory: [...memory],
+                        memoryBefore: memBefore,
+                        page: page,
+                        hit: hit,
+                        replacedPage: replacedPage,
+                        pageFaults: pageFaults,
+                        pageHits: pageHits,
+                        message: hit ? `Page ${page} - HIT! Already in memory` : 
+                                replacedPage ? `Page ${page} - MISS! Replaced page ${replacedPage}` :
+                                `Page ${page} - MISS! Loaded into empty frame`
+                    });
+                });
+
+                return this.generateResults();
+            }
+
+            /**
+             * LRU (Least Recently Used) Algorithm
+             * Replaces the page that hasn't been used for the longest time
+             * @returns {Object} Simulation results
+             */
+            simulateLRU() {
+                const memory = [];
+                const lastUsed = new Map();  // Tracks last access time
+                let pageFaults = 0;
+                let pageHits = 0;
+                let time = 0;
+
+                this.steps.push({
+                    type: 'start',
+                    memory: [],
+                    page: null,
+                    hit: false,
+                    pageFaults: 0,
+                    pageHits: 0,
+                    message: 'Starting LRU Algorithm - Replaces least recently used page'
+                });
+
+                this.pageSequence.forEach((page, idx) => {
+                    const memBefore = [...memory];
+                    let hit = false;
+                    let replacedPage = null;
+
+                    if (memory.includes(page)) {
+                        // Page Hit - update last used time
+                        hit = true;
+                        pageHits++;
+                        lastUsed.set(page, time);
+                    } else {
+                        // Page Fault
+                        pageFaults++;
+                        
+                        if (memory.length < this.frames) {
+                            memory.push(page);
+                        } else {
+                            // Find least recently used page
+                            let lruPage = memory[0];
+                            let lruTime = lastUsed.get(lruPage);
+                            
+                            memory.forEach(p => {
+                                if (lastUsed.get(p) < lruTime) {
+                                    lruTime = lastUsed.get(p);
+                                    lruPage = p;
+                                }
+                            });
+
+                            replacedPage = lruPage;
+                            const replaceIdx = memory.indexOf(lruPage);
+                            memory[replaceIdx] = page;
+                        }
+                        lastUsed.set(page, time);
+                    }
+
+                    time++;
+
+                    this.steps.push({
+                        type: 'step',
+                        stepNumber: idx + 1,
+                        memory: [...memory],
+                        memoryBefore: memBefore,
+                        page: page,
+                        hit: hit,
+                        replacedPage: replacedPage,
+                        pageFaults: pageFaults,
+                        pageHits: pageHits,
+                        message: hit ? `Page ${page} - HIT! Already in memory` : 
+                                replacedPage ? `Page ${page} - MISS! Replaced LRU page ${replacedPage}` :
+                                `Page ${page} - MISS! Loaded into empty frame`
+                    });
+                });
+
+                return this.generateResults();
+            }
+
+            /**
+             * Optimal Page Replacement Algorithm
+             * Replaces the page that won't be used for the longest time in the future
+             * @returns {Object} Simulation results
+             */
+            simulateOptimal() {
+                const memory = [];
+                let pageFaults = 0;
+                let pageHits = 0;
+
+                this.steps.push({
+                    type: 'start',
+                    memory: [],
+                    page: null,
+                    hit: false,
+                    pageFaults: 0,
+                    pageHits: 0,
+                    message: 'Starting Optimal Algorithm - Replaces page used farthest in future'
+                });
+
+                this.pageSequence.forEach((page, idx) => {
+                    const memBefore = [...memory];
+                    let hit = false;
+                    let replacedPage = null;
+
+                    if (memory.includes(page)) {
+                        hit = true;
+                        pageHits++;
+                    } else {
+                        pageFaults++;
+                        
+                        if (memory.length < this.frames) {
+                            memory.push(page);
+                        } else {
+                            // Find page used farthest in future
+                            const futureUse = memory.map(p => {
+                                const nextUse = this.pageSequence.slice(idx + 1).indexOf(p);
+                                return nextUse === -1 ? Infinity : nextUse;
+                            });
+
+                            const maxIdx = futureUse.indexOf(Math.max(...futureUse));
+                            replacedPage = memory[maxIdx];
+                            memory[maxIdx] = page;
+                        }
+                    }
+
+                    this.steps.push({
+                        type: 'step',
+                        stepNumber: idx + 1,
+                        memory: [...memory],
+                        memoryBefore: memBefore,
+                        page: page,
+                        hit: hit,
+                        replacedPage: replacedPage,
+                        pageFaults: pageFaults,
+                        pageHits: pageHits,
+                        message: hit ? `Page ${page} - HIT! Already in memory` : 
+                                replacedPage ? `Page ${page} - MISS! Replaced optimal page ${replacedPage}` :
+                                `Page ${page} - MISS! Loaded into empty frame`
+                    });
+                });
+
+                return this.generateResults();
+            }
+
+            /**
+             * Generates final results with statistics
+             * @returns {Object} Complete simulation results
+             */
+            generateResults() {
+                const pageFaults = this.steps[this.steps.length - 1].pageFaults;
+                const pageHits = this.steps[this.steps.length - 1].pageHits;
+                
+                return {
+                    steps: this.steps,
+                    stats: {
+                        totalReferences: this.pageSequence.length,
+                        pageFaults: pageFaults,
+                        pageHits: pageHits,
+                        hitRatio: ((pageHits / this.pageSequence.length) * 100).toFixed(2),
+                        faultRatio: ((pageFaults / this.pageSequence.length) * 100).toFixed(2)
+                    }
+                };
+            }
+        }
+
+        // ============================================================================
+        // CPU SCHEDULER CLASS
+        // ============================================================================
+
+        /**
+         * Simulates CPU scheduling algorithms
+         * Generates timeline and calculates performance metrics
+         */
+        class CPUScheduler {
+            /**
+             * @param {Array<Object>} processes - Array of {arrival, burst} objects
+             * @param {string} algorithm - Algorithm type ('fcfs', 'roundrobin')
+             * @param {number} quantum - Time quantum for Round Robin
+             */
+            constructor(processes, algorithm, quantum = 2) {
+                this.processes = processes.map((p, i) => ({
+                    id: `P${i}`,
+                    arrival: p.arrival,
+                    burst: p.burst,
+                    remaining: p.burst,
+                    completion: 0,
+                    turnaround: 0,
+                    waiting: 0,
+                    start: -1
+                }));
+                this.algorithm = algorithm;
+                this.quantum = quantum;
+                this.steps = [];
+            }
+
+            /**
+             * Main simulation entry point
+             * @returns {Object} Simulation results
+             */
+            simulate() {
+                try {
+                    switch(this.algorithm) {
+                        case 'fcfs': return this.simulateFCFS();
+                        case 'roundrobin': return this.simulateRoundRobin();
+                        default: throw new Error('Unknown algorithm');
+                    }
+                } catch (error) {
+                    console.error('Simulation error:', error);
+                    throw error;
+                }
+            }
+
+            /**
+             * FCFS (First Come First Serve) Algorithm
+             * Non-preemptive scheduling in arrival order
+             * @returns {Object} Simulation results
+             */
+            simulateFCFS() {
+                const processes = [...this.processes].sort((a, b) => a.arrival - b.arrival);
+                let currentTime = 0;
+                const timeline = [];
+
+                this.steps.push({
+                    type: 'start',
+                    currentTime: 0,
+                    processes: processes.map(p => ({...p, state: 'waiting'})),
+                    message: 'Starting FCFS - Processes execute in arrival order'
+                });
+
+                processes.forEach((proc, idx) => {
+                    // Handle idle time
+                    if (currentTime < proc.arrival) {
+                        currentTime = proc.arrival;
+                    }
+
+                    proc.start = currentTime;
+                    
+                    // Execute process completely
+                    for (let t = 0; t < proc.burst; t++) {
+                        timeline.push({
+                            time: currentTime,
+                            process: proc.id,
+                            remaining: proc.burst - t - 1
+                        });
+
+                        this.steps.push({
+                            type: 'step',
+                            currentTime: currentTime,
+                            runningProcess: proc.id,
+                            processes: processes.map(p => ({
+                                ...p,
+                                state: p.id === proc.id ? 'running' : 
+                                       p.completion > 0 ? 'completed' : 'waiting'
+                            })),
+                            timeline: [...timeline],
+                            message: `Time ${currentTime}: ${proc.id} executing (${proc.burst - t}/${proc.burst} remaining)`
+                        });
+
+                        currentTime++;
+                    }
+
+                    // Calculate metrics
+                    proc.completion = currentTime;
+                    proc.turnaround = proc.completion - proc.arrival;
+                    proc.waiting = proc.turnaround - proc.burst;
+                });
+
+                return this.generateResults(processes, currentTime);
+            }
+
+            /**
+             * Round Robin Algorithm
+             * Preemptive scheduling with fixed time quantum
+             * @returns {Object} Simulation results
+             */
+            simulateRoundRobin() {
+                const processes = this.processes.map(p => ({...p}));
+                const queue = [];
+                let currentTime = 0;
+                const timeline = [];
+                const arrivedProcesses = new Set();
+
+                this.steps.push({
+                    type: 'start',
+                    currentTime: 0,
+                    processes: processes.map(p => ({...p, state: 'waiting'})),
+                    message: `Starting Round Robin - Each process gets ${this.quantum} time units`
+                });
+
+                while (processes.some(p => p.remaining > 0) || queue.length > 0) {
+                    // Add newly arrived processes to queue
+                    processes.forEach(p => {
+                        if (p.arrival <= currentTime && !arrivedProcesses.has(p.id) && p.remaining > 0) {
+                            queue.push(p);
+                            arrivedProcesses.add(p.id);
+                        }
+                    });
+
+                    // Handle idle time
+                    if (queue.length === 0) {
+                        currentTime++;
+                        continue;
+                    }
+
+                    const proc = queue.shift();
+                    
+                    if (proc.start === -1) {
+                        proc.start = currentTime;
+                    }
+
+                    const execTime = Math.min(this.quantum, proc.remaining);
+
+                    // Execute for quantum or remaining time
+                    for (let t = 0; t < execTime; t++) {
+                        timeline.push({
+                            time: currentTime,
+                            process: proc.id,
+                            remaining: proc.remaining - t - 1
+                        });
+
+                        this.steps.push({
+                            type: 'step',
+                            currentTime: currentTime,
+                            runningProcess: proc.id,
+                            queue: queue.map(p => p.id),
+                            processes: processes.map(p => ({
+                                ...p,
+                                state: p.id === proc.id ? 'running' :
+                                       p.remaining === 0 ? 'completed' :
+                                       queue.includes(p) || arrivedProcesses.has(p.id) ? 'ready' : 'waiting'
+                            })),
+                            timeline: [...timeline],
+                            message: `Time ${currentTime}: ${proc.id} executing (Quantum: ${t + 1}/${execTime})`
+                        });
+
+                        currentTime++;
+                    }
+
+                    proc.remaining -= execTime;
+
+                    // Add newly arrived processes during execution
+                    processes.forEach(p => {
+                        if (p.arrival <= currentTime && !arrivedProcesses.has(p.id) && p.remaining > 0) {
+                            queue.push(p);
+                            arrivedProcesses.add(p.id);
+                        }
+                    });
+
+                    // Re-queue if not finished
+                    if (proc.remaining > 0) {
+                        queue.push(proc);
+                    } else {
+                        proc.completion = currentTime;
+                        proc.turnaround = proc.completion - proc.arrival;
+                        proc.waiting = proc.turnaround - proc.burst;
+                    }
+                }
+
+                return this.generateResults(processes, currentTime);
+            }
+
+            /**
+             * Generates final results with statistics
+             * @param {Array} processes - Completed processes
+             * @param {number} totalTime - Total execution time
+             * @returns {Object} Complete simulation results
+             */
+            generateResults(processes, totalTime) {
+                const avgTurnaround = processes.reduce((sum, p) => sum + p.turnaround, 0) / processes.length;
+                const avgWaiting = processes.reduce((sum, p) => sum + p.waiting, 0) / processes.length;
+
+                const stats = {
+                    totalProcesses: processes.length,
+                    avgTurnaroundTime: avgTurnaround.toFixed(2),
+                    avgWaitingTime: avgWaiting.toFixed(2),
+                    totalTime: totalTime,
+                    processes: processes
+                };
+
+                if (this.algorithm === 'roundrobin') {
+                    stats.timeQuantum = this.quantum;
+                }
+
+                return {
+                    steps: this.steps,
+                    stats: stats
+                };
+            }
+        }
+
+        // ============================================================================
+        // VISUALIZATION AND RENDERING
+        // ============================================================================
+
+        /**
+         * Main render function with smooth animations
+         * Interpolates between steps for fluid transitions
+         */
+        function render() {
+            if (!currentState.initialized || currentState.steps.length === 0) {
+                drawEmptyState();
+                return;
+            }
+
+            const step = currentState.steps[currentState.currentStep];
+            
+            if (currentState.type === 'page') {
+                drawPageReplacement(step);
+            } else {
+                drawCPUScheduling(step);
+            }
+
+            updateStepIndicator();
+            updateStats();
+        }
+
+        /**
+         * Draws empty state message
+         */
+        function drawEmptyState() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.font = '20px Segoe UI';
+            ctx.fillStyle = colors.lightText;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('Configure parameters and initialize simulation', canvas.width / 2, canvas.height / 2);
+        }
+
+        /**
+         * Renders page replacement visualization
+         * @param {Object} step - Current simulation step
+         */
+        function drawPageReplacement(step) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            const frameWidth = 120;
+            const frameHeight = 80;
+            const startX = 50;
+            const startY = 100;
+            const spacing = 20;
+
+            // Draw title with algorithm name
+            ctx.font = 'bold 24px Segoe UI';
+            ctx.fillStyle = colors.primary;
+            ctx.textAlign = 'center';
+            ctx.fillText(`${currentState.algorithm.toUpperCase()} Page Replacement Algorithm`, canvas.width / 2, 40);
+
+            if (step.type === 'start') {
+                ctx.font = '18px Segoe UI';
+                ctx.fillStyle = colors.lightText;
+                ctx.fillText(step.message, canvas.width / 2, 300);
+                return;
+            }
+
+            // Draw current page indicator
+            ctx.font = 'bold 20px Segoe UI';
+            ctx.fillStyle = colors.text;
+            ctx.textAlign = 'left';
+            ctx.fillText(`Current Page Reference: ${step.page}`, startX, startY - 40);
+
+            // Draw hit/miss status with color coding
+            const statusText = step.hit ? '✓ HIT' : '✗ MISS';
+            ctx.fillStyle = step.hit ? colors.success : colors.accent;
+            ctx.font = 'bold 22px Segoe UI';
+            ctx.fillText(statusText, startX + 300, startY - 40);
+
+            // Calculate number of frames to display
+            const numFrames = parseInt(document.getElementById('frameCount').value);
+
+            // Draw memory frames
+            step.memory.forEach((page, idx) => {
+                const x = startX + idx * (frameWidth + spacing);
+                const y = startY;
+
+                // Determine frame highlighting
+                const isNewOrCurrent = page === step.page;
+                const wasReplaced = step.replacedPage !== null && 
+                                   step.memoryBefore && step.memoryBefore[idx] === step.replacedPage;
+
+                // Draw frame background with appropriate color
+                if (isNewOrCurrent && !step.hit) {
+                    ctx.fillStyle = colors.hit;  // New page added
+                } else if (wasReplaced) {
+                    ctx.fillStyle = colors.miss;  // Page replaced
+                } else {
+                    ctx.fillStyle = colors.frame;  // Existing page
+                }
+                
+                ctx.fillRect(x, y, frameWidth, frameHeight);
+
+                // Draw frame border
+                ctx.strokeStyle = isNewOrCurrent ? colors.primary : colors.lightText;
+                ctx.lineWidth = isNewOrCurrent ? 3 : 2;
+                ctx.strokeRect(x, y, frameWidth, frameHeight);
+
+                // Draw page number
+                ctx.font = 'bold 32px Segoe UI';
+                ctx.fillStyle = colors.text;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(page, x + frameWidth / 2, y + frameHeight / 2);
+
+                // Draw frame label
+                ctx.font = '14px Segoe UI';
+                ctx.fillStyle = colors.lightText;
+                ctx.textBaseline = 'top';
+                ctx.fillText(`Frame ${idx}`, x + frameWidth / 2, y + frameHeight + 20);
+            });
+
+            // Draw empty frames
+            for (let i = step.memory.length; i < numFrames; i++) {
+                const x = startX + i * (frameWidth + spacing);
+                const y = startY;
+
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillRect(x, y, frameWidth, frameHeight);
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.strokeRect(x, y, frameWidth, frameHeight);
+                ctx.setLineDash([]);
+
+                ctx.font = '16px Segoe UI';
+                ctx.fillStyle = colors.lightText;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('Empty', x + frameWidth / 2, y + frameHeight / 2);
+
+                ctx.font = '14px Segoe UI';
+                ctx.textBaseline = 'top';
+                ctx.fillText(`Frame ${i}`, x + frameWidth / 2, y + frameHeight + 20);
+            }
+
+            // Draw statistics panel
+            drawPageStatisticsPanel(step, startY + frameHeight + 80);
+
+            // Draw legend
+            drawPageLegend(startY + frameHeight + 220);
+        }
+
+        /**
+         * Draws statistics panel for page replacement
+         * @param {Object} step - Current step
+         * @param {number} y - Y position
+         */
+        function drawPageStatisticsPanel(step, y) {
+            const startX = 50;
+            const panelWidth = canvas.width - 100;
+            const panelHeight = 120;
+
+            // Draw panel background
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+            ctx.fillRect(startX, y, panelWidth, panelHeight);
+            ctx.strokeStyle = colors.info;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(startX, y, panelWidth, panelHeight);
+
+            // Panel title
+            ctx.font = 'bold 18px Segoe UI';
+            ctx.fillStyle = colors.text;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText('Current Statistics:', startX + 20, y + 20);
+
+            // Statistics grid
+            ctx.font = '16px Segoe UI';
+            const stats = [
+                `Page Faults: ${step.pageFaults}`,
+                `Page Hits: ${step.pageHits}`,
+                `Total References: ${step.stepNumber}`,
+                `Hit Ratio: ${((step.pageHits / step.stepNumber) * 100).toFixed(1)}%`
+            ];
+
+            stats.forEach((stat, idx) => {
+                const col = idx % 2;
+                const row = Math.floor(idx / 2);
+                ctx.fillText(stat, startX + 20 + col * 350, y + 55 + row * 35);
+            });
+        }
+
+        /**
+         * Draws legend for page replacement
+         * @param {number} y - Y position
+         */
+        function drawPageLegend(y) {
+            const startX = 50;
+            
+            ctx.font = 'bold 16px Segoe UI';
+            ctx.fillStyle = colors.text;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText('Legend:', startX, y);
+
+            const legendItems = [
+                { color: colors.hit, text: 'New Page Added' },
+                { color: colors.miss, text: 'Page Replaced' },
+                { color: colors.frame, text: 'Existing Page' }
+            ];
+
+            legendItems.forEach((item, idx) => {
+                const x = startX + 100 + idx * 220;
+                
+                // Color box
+                ctx.fillStyle = item.color;
+                ctx.fillRect(x, y - 12, 30, 20);
+                ctx.strokeStyle = colors.lightText;
+                ctx.lineWidth = 1;
+                ctx.strokeRect(x, y - 12, 30, 20);
+
+                // Label
+                ctx.fillStyle = colors.text;
+                ctx.font = '14px Segoe UI';
+                ctx.fillText(item.text, x + 40, y - 8);
+            });
+        }
+
+        /**
+         * Renders CPU scheduling visualization
+         * @param {Object} step - Current simulation step
+         */
+        function drawCPUScheduling(step) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const algoName = currentState.algorithm === 'fcfs' ? 'FCFS' : 'Round Robin';
+            
+            // Draw title
+            ctx.font = 'bold 24px Segoe UI';
+            ctx.fillStyle = colors.primary;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            ctx.fillText(`${algoName} CPU Scheduling`, canvas.width / 2, 30);
+
+            if (step.type === 'start') {
+                ctx.font = '18px Segoe UI';
+                ctx.fillStyle = colors.lightText;
+                ctx.fillText(step.message, canvas.width / 2, 300);
+                return;
+            }
+
+            // Draw Gantt Chart
+            drawGanttChart(step, 90);
+
+            // Draw process table
+            drawProcessTable(step, 210);
+
+            // Draw current status
+            drawCPUStatus(step);
+        }
+
+        /**
+         * Draws Gantt chart for CPU scheduling
+         * @param {Object} step - Current step
+         * @param {number} y - Y position
+         */
+        function drawGanttChart(step, y) {
+            const ganttHeight = 60;
+            const maxTime = step.currentTime || 1;
+            const timeUnit = Math.min(50, (canvas.width - 100) / (maxTime + 1));
+
+            ctx.font = 'bold 18px Segoe UI';
+            ctx.fillStyle = colors.text;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            ctx.fillText('Gantt Chart:', 50, y - 20);
+
+            if (!step.timeline || step.timeline.length === 0) return;
+
+            // Generate process colors
+            const processColors = {};
+            const processes = [...new Set(step.timeline.map(t => t.process))];
+            processes.forEach((proc, idx) => {
+                const hue = (idx * 137.5) % 360;
+                processColors[proc] = `hsl(${hue}, 70%, 80%)`;
+            });
+
+            // Draw timeline segments
+            let lastProcess = null;
+            let segmentStart = 0;
+
+            step.timeline.forEach((t, idx) => {
+                if (t.process !== lastProcess && lastProcess !== null) {
+                    drawGanttSegment(lastProcess, processColors[lastProcess], 
+                                    segmentStart, idx, timeUnit, y, ganttHeight);
+                    segmentStart = idx;
+                }
+                lastProcess = t.process;
+            });
+
+            // Draw final segment
+            if (lastProcess) {
+                drawGanttSegment(lastProcess, processColors[lastProcess], 
+                                segmentStart, step.timeline.length, timeUnit, y, ganttHeight);
+            }
+
+            // Draw time markers
+            drawTimeMarkers(step.currentTime, timeUnit, y, ganttHeight);
+        }
+
+        /**
+         * Draws a single Gantt chart segment
+         */
+        function drawGanttSegment(process, color, start, end, timeUnit, y, height) {
+            const x = 50 + start * timeUnit;
+            const width = (end - start) * timeUnit;
+            
+            ctx.fillStyle = color;
+            ctx.fillRect(x, y, width, height);
+            ctx.strokeStyle = colors.text;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(x, y, width, height);
+
+            ctx.fillStyle = colors.text;
+            ctx.font = 'bold 16px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(process, x + width / 2, y + height / 2);
+        }
+
+        /**
+         * Draws time markers below Gantt chart
+         */
+        function drawTimeMarkers(maxTime, timeUnit, y, height) {
+            ctx.font = '12px Segoe UI';
+            ctx.fillStyle = colors.lightText;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'top';
+            
+            const interval = Math.max(1, Math.ceil(maxTime / 15));
+            for (let i = 0; i <= maxTime; i += interval) {
+                const x = 50 + i * timeUnit;
+                ctx.fillText(i, x, y + height + 8);
+                
+                ctx.beginPath();
+                ctx.strokeStyle = colors.lightText;
+                ctx.lineWidth = 1;
+                ctx.moveTo(x, y + height);
+                ctx.lineTo(x, y + height + 5);
+                ctx.stroke();
+            }
+        }
+
+        /**
+         * Draws process state table
+         * @param {Object} step - Current step
+         * @param {number} y - Y position
+         */
+        function drawProcessTable(step, y) {
+            const rowHeight = 30;
+            const colWidths = [70, 80, 80, 90, 90, 80];
+            const headers = ['Process', 'Arrival', 'Burst', 'State', 'Remaining', 'Status'];
+
+            // Draw header row
+            let x = 50;
+            ctx.font = 'bold 13px Segoe UI';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            headers.forEach((header, idx) => {
+                ctx.fillStyle = colors.frame;
+                ctx.fillRect(x, y, colWidths[idx], rowHeight);
+                ctx.strokeStyle = colors.primary;
+                ctx.lineWidth = 2;
+                ctx.strokeRect(x, y, colWidths[idx], rowHeight);
+
+                ctx.fillStyle = colors.text;
+                ctx.fillText(header, x + colWidths[idx] / 2, y + rowHeight / 2);
+                x += colWidths[idx];
+            });
+
+            // Draw process rows
+            const stateColors = {
+                'running': colors.running,
+                'waiting': colors.waiting,
+                'ready': colors.info + '40',
+                'completed': colors.completed
+            };
+
+            step.processes.forEach((proc, idx) => {
+                const rowY = y + (idx + 1) * rowHeight;
+                x = 50;
+
+                // Row background based on state
+                ctx.fillStyle = stateColors[proc.state] || 'white';
+                ctx.fillRect(50, rowY, colWidths.reduce((a, b) => a + b, 0), rowHeight);
+
+                const values = [
+                    proc.id,
+                    proc.arrival,
+                    proc.burst,
+                    proc.state.toUpperCase(),
+                    proc.remaining,
+                    proc.state === 'completed' ? '✓' : 
+                    proc.id === step.runningProcess ? '▶' : '-'
+                ];
+
+                ctx.font = '12px Segoe UI';
+                ctx.fillStyle = colors.text;
+                
+                values.forEach((value, colIdx) => {
+                    ctx.fillText(String(value), x + colWidths[colIdx] / 2, rowY + rowHeight / 2);
+                    ctx.strokeStyle = '#cbd5e1';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(x, rowY, colWidths[colIdx], rowHeight);
+                    x += colWidths[colIdx];
+                });
+            });
+        }
+
+        /**
+         * Draws current CPU status information
+         * @param {Object} step - Current step
+         */
+        function drawCPUStatus(step) {
+            const processes = step.processes || [];
+            const tableHeight = 210 + (processes.length + 1) * 30;
+            const y = tableHeight + 40;
+
+            ctx.font = 'bold 16px Segoe UI';
+            ctx.fillStyle = colors.text;
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'top';
+            
+            ctx.fillText(`Current Time: ${step.currentTime}`, 50, y);
+            
+            if (step.runningProcess) {
+                ctx.fillStyle = colors.success;
+                ctx.fillText(`● Running: ${step.runningProcess}`, 250, y);
+            }
+
+            if (step.queue && step.queue.length > 0) {
+                ctx.fillStyle = colors.warning;
+                ctx.fillText(`Ready Queue: [${step.queue.join(', ')}]`, 450, y);
+            }
+        }
+
+        /**
+         * Updates step indicator display
+         */
+        function updateStepIndicator() {
+            const step = currentState.steps[currentState.currentStep];
+            const indicator = document.getElementById('stepIndicator');
+            
+            if (step) {
+                indicator.textContent = `Step ${currentState.currentStep + 1}/${currentState.steps.length}: ${step.message}`;
+                indicator.className = 'step-indicator fade-in';
+            }
+        }
+
+        /**
+         * Updates statistics panel
+         */
+        function updateStats() {
+            const statsPanel = document.getElementById('statsPanel');
+            const statsGrid = document.getElementById('statsGrid');
+
+            if (!currentState.stats || Object.keys(currentState.stats).length === 0) {
+                statsPanel.style.display = 'none';
+                return;
+            }
+
+            statsPanel.style.display = 'block';
+            statsPanel.className = 'stats-panel fade-in';
+            statsGrid.innerHTML = '';
+
+            if (currentState.type === 'page') {
+                generatePageStats(statsGrid);
+            } else {
+                generateCPUStats(statsGrid);
+            }
+        }
+
+        /**
+         * Generates statistics cards for page replacement
+         * @param {HTMLElement} container - Stats grid container
+         */
+        function generatePageStats(container) {
+            const stats = [
+                { label: 'Total References', value: currentState.stats.totalReferences, icon: '📊' },
+                { label: 'Page Faults', value: currentState.stats.pageFaults, icon: '❌' },
+                { label: 'Page Hits', value: currentState.stats.pageHits, icon: '✅' },
+                { label: 'Hit Ratio', value: currentState.stats.hitRatio + '%', icon: '🎯' },
+                { label: 'Fault Ratio', value: currentState.stats.faultRatio + '%', icon: '⚠️' }
+            ];
+
+            stats.forEach(stat => {
+                const card = document.createElement('div');
+                card.className = 'stat-card slide-in';
+                card.innerHTML = `
+                    <div class="stat-label">${stat.icon} ${stat.label}</div>
+                    <div class="stat-value">${stat.value}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        /**
+         * Generates statistics cards for CPU scheduling
+         * @param {HTMLElement} container - Stats grid container
+         */
+        function generateCPUStats(container) {
+            const stats = [
+                { label: 'Total Processes', value: currentState.stats.totalProcesses, icon: '⚙️' },
+                { label: 'Avg Turnaround Time', value: currentState.stats.avgTurnaroundTime, icon: '⏱️' },
+                { label: 'Avg Waiting Time', value: currentState.stats.avgWaitingTime, icon: '⏳' },
+                { label: 'Total Time', value: currentState.stats.totalTime, icon: '🕐' }
+            ];
+
+            if (currentState.stats.timeQuantum) {
+                stats.push({ label: 'Time Quantum', value: currentState.stats.timeQuantum, icon: '⚡' });
+            }
+
+            stats.forEach(stat => {
+                const card = document.createElement('div');
+                card.className = 'stat-card slide-in';
+                card.innerHTML = `
+                    <div class="stat-label">${stat.icon} ${stat.label}</div>
+                    <div class="stat-value">${stat.value}</div>
+                `;
+                container.appendChild(card);
+            });
+
+            // Add detailed process table
+            if (currentState.stats.processes) {
+                generateProcessDetailsTable(container);
+            }
+        }
+
+        /**
+         * Generates detailed process table
+         * @param {HTMLElement} container - Stats grid container
+         */
+        function generateProcessDetailsTable(container) {
+            const tableCard = document.createElement('div');
+            tableCard.style.gridColumn = '1 / -1';
+            tableCard.style.marginTop = '15px';
+            
+            let tableHTML = `
+                <h3 style="margin-bottom: 10px; color: ${colors.primary};">Detailed Process Metrics</h3>
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: ${colors.frame};">
+                            <th style="padding: 10px; border: 1px solid #cbd5e1;">Process</th>
+                            <th style="padding: 10px; border: 1px solid #cbd5e1;">Arrival</th>
+                            <th style="padding: 10px; border: 1px solid #cbd5e1;">Burst</th>
+                            <th style="padding: 10px; border: 1px solid #cbd5e1;">Completion</th>
+                            <th style="padding: 10px; border: 1px solid #cbd5e1;">Turnaround</th>
+                            <th style="padding: 10px; border: 1px solid #cbd5e1;">Waiting</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            currentState.stats.processes.forEach(proc => {
+                tableHTML += `
+                    <tr style="transition: background-color 0.3s;">
+                        <td style="padding: 10px; border: 1px solid #cbd5e1; text-align: center; font-weight: bold;">${proc.id}</td>
+                        <td style="padding: 10px; border: 1px solid #cbd5e1; text-align: center;">${proc.arrival}</td>
+                        <td style="padding: 10px; border: 1px solid #cbd5e1; text-align: center;">${proc.burst}</td>
+                        <td style="padding: 10px; border: 1px solid #cbd5e1; text-align: center;">${proc.completion}</td>
+                        <td style="padding: 10px; border: 1px solid #cbd5e1; text-align: center;">${proc.turnaround}</td>
+                        <td style="padding: 10px; border: 1px solid #cbd5e1; text-align: center;">${proc.waiting}</td>
+                    </tr>
+                `;
+            });
+
+            tableHTML += '</tbody></table>';
+            tableCard.innerHTML = tableHTML;
+            container.appendChild(tableCard);
+        }
+
+        // ============================================================================
+        // CONTROL FUNCTIONS
+        // ============================================================================
+
+        /**
+         * Initializes simulation based on selected algorithm type
+         * Performs validation before starting
+         */
+        function initializeSimulation() {
+            const algoType = document.getElementById('algorithmType').value;
+
+            // Stop any playing animation
+            stopAutoPlay();
+
+            // Show loading indicator
+            const loading = document.getElementById('loadingIndicator');
+            loading.classList.add('show');
+
+            // Use setTimeout to allow UI to update
+            setTimeout(() => {
+                try {
+                    if (algoType === 'page') {
+                        initPageReplacement();
+                    } else {
+                        initCPUScheduling();
+                    }
+                } catch (error) {
+                    alert('Initialization failed: ' + error.message);
+                    console.error('Initialization error:', error);
+                } finally {
+                    loading.classList.remove('show');
+                }
+            }, 100);
+        }
+
+        /**
+         * Initializes page replacement simulation
+         * Validates inputs and creates simulator
+         */
+        function initPageReplacement() {
+            // Validate all inputs
+            if (!validateFrameCount() || !validatePageSequence()) {
+                throw new Error('Invalid input parameters');
+            }
+
+            const frames = parseInt(document.getElementById('frameCount').value);
+            const pageSeqText = document.getElementById('pageSequence').value;
+            const algorithm = document.getElementById('pageAlgorithm').value;
+
+            const pageSequence = pageSeqText.split(',')
+                .map(p => parseInt(p.trim()))
+                .filter(p => !isNaN(p));
+
+            if (pageSequence.length === 0) {
+                throw new Error('No valid page numbers found');
+            }
+
+            // Create and run simulator
+            const simulator = new PageReplacementSimulator(frames, pageSequence, algorithm);
+            const result = simulator.simulate();
+
+            // Update global state
+            currentState = {
+                type: 'page',
+                algorithm: algorithm,
+                steps: result.steps,
+                currentStep: 0,
+                stats: result.stats,
+                initialized: true,
+                isPlaying: false,
+                playInterval: null
+            };
+
+            enableControls();
+            render();
+        }
+
+        /**
+         * Initializes CPU scheduling simulation
+         * Validates inputs and creates scheduler
+         */
+        function initCPUScheduling() {
+            // Validate inputs
+            if (!validateProcessInput()) {
+                throw new Error('Invalid process input');
+            }
+
+            const algorithm = document.getElementById('cpuAlgorithm').value;
+            const processText = document.getElementById('processInput').value;
+            const quantum = parseInt(document.getElementById('timeQuantum').value) || 2;
+
+            if (algorithm === 'roundrobin' && !validateTimeQuantum()) {
+                throw new Error('Invalid time quantum');
+            }
+
+            const processes = processText.trim().split('\n').map(line => {
+                const [arrival, burst] = line.split(',').map(v => parseInt(v.trim()));
+                return { arrival, burst };
+            }).filter(p => !isNaN(p.arrival) && !isNaN(p.burst));
+
+            if (processes.length === 0) {
+                throw new Error('No valid processes found');
+            }
+
+            // Create and run scheduler
+            const scheduler = new CPUScheduler(processes, algorithm, quantum);
+            const result = scheduler.simulate();
+
+            // Update global state
+            currentState = {
+                type: 'cpu',
+                algorithm: algorithm,
+                steps: result.steps,
+                currentStep: 0,
+                stats: result.stats,
+                initialized: true,
+                isPlaying: false,
+                playInterval: null
+            };
+
+            enableControls();
+            render();
+        }
+
+        /**
+         * Enables all control buttons
+         */
+        function enableControls() {
+            document.getElementById('btnBack').disabled = false;
+            document.getElementById('btnNext').disabled = false;
+            document.getElementById('btnStart').disabled = false;
+            document.getElementById('btnEnd').disabled = false;
+            document.getElementById('btnPlayPause').disabled = false;
+        }
+
+        /**
+         * Steps forward one step in the simulation
+         */
+        function stepForward() {
+            if (currentState.currentStep < currentState.steps.length - 1) {
+                currentState.currentStep++;
+                render();
+            } else if (currentState.isPlaying) {
+                // Auto-stop at end
+                stopAutoPlay();
+            }
+        }
+
+        /**
+         * Steps backward one step in the simulation
+         */
+        function stepBackward() {
+            if (currentState.currentStep > 0) {
+                currentState.currentStep--;
+                render();
+            }
+        }
+
+        /**
+         * Jumps to the first step
+         */
+        function jumpToStart() {
+            currentState.currentStep = 0;
+            render();
+        }
+
+        /**
+         * Jumps to the last step
+         */
+        function jumpToEnd() {
+            currentState.currentStep = currentState.steps.length - 1;
+            render();
+        }
+
+        /**
+         * Toggles auto-play mode
+         */
+        function toggleAutoPlay() {
+            if (currentState.isPlaying) {
+                stopAutoPlay();
+            } else {
+                startAutoPlay();
+            }
+        }
+
+        /**
+         * Starts auto-play animation
+         */
+        function startAutoPlay() {
+            if (!currentState.initialized) return;
+
+            currentState.isPlaying = true;
+            const btn = document.getElementById('btnPlayPause');
+            btn.textContent = '⏸ Pause';
+            btn.style.background = 'linear-gradient(135deg, #ef4444 0%, #f87171 100%)';
+
+            // Calculate interval based on speed (1-10, where 10 is fastest)
+            const speed = parseInt(document.getElementById('speedControl').value);
+            const interval = 2000 / speed; // 200ms to 2000ms
+
+            currentState.playInterval = setInterval(() => {
+                if (currentState.currentStep >= currentState.steps.length - 1) {
+                    stopAutoPlay();
+                } else {
+                    stepForward();
+                }
+            }, interval);
+        }
+
+        /**
+         * Stops auto-play animation
+         */
+        function stopAutoPlay() {
+            currentState.isPlaying = false;
+            const btn = document.getElementById('btnPlayPause');
+            btn.textContent = '▶ Play';
+            btn.style.background = 'linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%)';
+
+            if (currentState.playInterval) {
+                clearInterval(currentState.playInterval);
+                currentState.playInterval = null;
+            }
+        }
+
+        /**
+         * Resets the entire simulation
+         */
+        function resetSimulation() {
+            // Stop auto-play
+            stopAutoPlay();
+
+            // Reset state
+            currentState = {
+                type: null,
+                algorithm: null,
+                steps: [],
+                currentStep: 0,
+                stats: {},
+                initialized: false,
+                isPlaying: false,
+                playInterval: null
+            };
+
+            // Disable controls
+            document.getElementById('btnBack').disabled = true;
+            document.getElementById('btnNext').disabled = true;
+            document.getElementById('btnStart').disabled = true;
+            document.getElementById('btnEnd').disabled = true;
+            document.getElementById('btnPlayPause').disabled = true;
+
+            // Reset UI
+            document.getElementById('stepIndicator').textContent = 'Configure parameters and click Initialize';
+            document.getElementById('statsPanel').style.display = 'none';
+
+            // Clear canvas
+            drawEmptyState();
+            
+            // Clear errors
+            clearAllErrors();
+        }
+
+        // ============================================================================
+        // EXPORT FUNCTIONS
+        // ============================================================================
+
+        /**
+         * Exports current visualization as PNG image
+         */
+        function exportPNG() {
+            if (!currentState.initialized) {
+                alert('Please initialize a simulation first');
+                return;
+            }
+
+            try {
+                const link = document.createElement('a');
+                const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-');
+                link.download = `os_visualization_${currentState.algorithm}_step${currentState.currentStep + 1}_${timestamp}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            } catch (error) {
+                alert('Export failed: ' + error.message);
+                console.error('PNG export error:', error);
+            }
+        }
+
+        /**
+         * Exports complete simulation data as JSON
+         */
+        function exportJSON() {
+            if (!currentState.initialized) {
+                alert('Please initialize a simulation first');
+                return;
+            }
+
+            try {
+                const exportData = {
+                    metadata: {
+                        type: currentState.type,
+                        algorithm: currentState.algorithm,
+                        exportDate: new Date().toISOString(),
+                        totalSteps: currentState.steps.length
+                    },
+                    steps: currentState.steps,
+                    statistics: currentState.stats,
+                    configuration: currentState.type === 'page' ? {
+                        frames: parseInt(document.getElementById('frameCount').value),
+                        pageSequence: document.getElementById('pageSequence').value
+                    } : {
+                        quantum: currentState.algorithm === 'roundrobin' ? 
+                                parseInt(document.getElementById('timeQuantum').value) : null,
+                        processes: document.getElementById('processInput').value
+                    }
+                };
+
+                const dataStr = JSON.stringify(exportData, null, 2);
+                const blob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                
+                const link = document.createElement('a');
+                const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-');
+                link.download = `os_simulation_${currentState.algorithm}_${timestamp}.json`;
+                link.href = url;
+                link.click();
+                
+                URL.revokeObjectURL(url);
+            } catch (error) {
+                alert('Export failed: ' + error.message);
+                console.error('JSON export error:', error);
+            }
+        }
+
+        /**
+         * Exports simulation results as CSV
+         */
+        function exportCSV() {
+            if (!currentState.initialized) {
+                alert('Please initialize a simulation first');
+                return;
+            }
+
+            try {
+                let csv = '';
+
+                if (currentState.type === 'page') {
+                    csv = generatePageReplacementCSV();
+                } else {
+                    csv = generateCPUSchedulingCSV();
+                }
+
+                const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                
+                const link = document.createElement('a');
+                const timestamp = new Date().toISOString().slice(0, 19).replace(/:/g, '-');
+                link.download = `os_simulation_${currentState.algorithm}_${timestamp}.csv`;
+                link.href = url;
+                link.click();
+                
+                URL.revokeObjectURL(url);
+            } catch (error) {
+                alert('Export failed: ' + error.message);
+                console.error('CSV export error:', error);
+            }
+        }
+
+        /**
+         * Generates CSV for page replacement simulation
+         * @returns {string} CSV content
+         */
+        function generatePageReplacementCSV() {
+            let csv = `Page Replacement Algorithm: ${currentState.algorithm.toUpperCase()}\n`;
+            csv += `Number of Frames: ${document.getElementById('frameCount').value}\n\n`;
+            
+            csv += 'Step,Page Reference,Hit/Miss,Memory State,Page Faults,Page Hits,Hit Ratio\n';
+            
+            currentState.steps.forEach((step, idx) => {
+                if (step.type !== 'start') {
+                    const memoryState = `"[${step.memory.join(',')}]"`;
+                    const hitMiss = step.hit ? 'HIT' : 'MISS';
+                    const hitRatio = ((step.pageHits / step.stepNumber) * 100).toFixed(2);
+                    
+                    csv += `${idx},${step.page},${hitMiss},${memoryState},${step.pageFaults},${step.pageHits},${hitRatio}%\n`;
+                }
+            });
+
+            csv += '\n\nSummary Statistics\n';
+            csv += `Total References,${currentState.stats.totalReferences}\n`;
+            csv += `Total Page Faults,${currentState.stats.pageFaults}\n`;
+            csv += `Total Page Hits,${currentState.stats.pageHits}\n`;
+            csv += `Hit Ratio,${currentState.stats.hitRatio}%\n`;
+            csv += `Fault Ratio,${currentState.stats.faultRatio}%\n`;
+
+            return csv;
+        }
+
+        /**
+         * Generates CSV for CPU scheduling simulation
+         * @returns {string} CSV content
+         */
+        function generateCPUSchedulingCSV() {
+            let csv = `CPU Scheduling Algorithm: ${currentState.algorithm.toUpperCase()}\n`;
+            
+            if (currentState.stats.timeQuantum) {
+                csv += `Time Quantum: ${currentState.stats.timeQuantum}\n`;
+            }
+            csv += '\n';
+
+            csv += 'Timeline\n';
+            csv += 'Time,Running Process,Ready Queue\n';
+            
+            currentState.steps.forEach((step) => {
+                if (step.type !== 'start') {
+                    const queue = step.queue ? `"${step.queue.join(';')}"` : '""';
+                    csv += `${step.currentTime},${step.runningProcess || 'IDLE'},${queue}\n`;
+                }
+            });
+
+            csv += '\n\nProcess Statistics\n';
+            csv += 'Process,Arrival Time,Burst Time,Completion Time,Turnaround Time,Waiting Time\n';
+            
+            if (currentState.stats.processes) {
+                currentState.stats.processes.forEach(proc => {
+                    csv += `${proc.id},${proc.arrival},${proc.burst},${proc.completion},${proc.turnaround},${proc.waiting}\n`;
+                });
+            }
+
+            csv += '\n\nSummary\n';
+            csv += `Total Processes,${currentState.stats.totalProcesses}\n`;
+            csv += `Average Turnaround Time,${currentState.stats.avgTurnaroundTime}\n`;
+            csv += `Average Waiting Time,${currentState.stats.avgWaitingTime}\n`;
+            csv += `Total Execution Time,${currentState.stats.totalTime}\n`;
+
+            return csv;
+        }
+
+        // ============================================================================
+        // KEYBOARD SHORTCUTS
+        // ============================================================================
+
+        /**
+         * Handles keyboard shortcuts for navigation
+         */
+        document.addEventListener('keydown', (e) => {
+            if (!currentState.initialized) return;
+
+            // Don't trigger if user is typing in an input
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+            switch(e.key) {
+                case 'ArrowRight':
+                    e.preventDefault();
+                    stepForward();
+                    break;
+                case 'ArrowLeft':
+                    e.preventDefault();
+                    stepBackward();
+                    break;
+                case 'Home':
+                    e.preventDefault();
+                    jumpToStart();
+                    break;
+                case 'End':
+                    e.preventDefault();
+                    jumpToEnd();
+                    break;
+                case ' ':  // Spacebar
+                    e.preventDefault();
+                    toggleAutoPlay();
+                    break;
+                case 'r':
+                case 'R':
+                    e.preventDefault();
+                    resetSimulation();
+                    break;
+            }
+        });
+
+        // ============================================================================
+        // INITIALIZATION
+        // ============================================================================
+
+        /**
+         * Initial setup when page loads
+         */
+        window.addEventListener('load', () => {
+            // Draw initial empty state
+            drawEmptyState();
+            
+            // Add helpful message
+            console.log('%c🖥️ OS Concepts Visualizer', 'font-size: 20px; font-weight: bold; color: #6366f1;');
+            console.log('%cKeyboard Shortcuts:', 'font-size: 14px; font-weight: bold;');
+            console.log('  → : Next step');
+            console.log('  ← : Previous step');
+            console.log('  Home : Jump to start');
+            console.log('  End : Jump to end');
+            console.log('  Space : Play/Pause');
+            console.log('  R : Reset simulation');
+        });
+
+        // Initial render
+        render();
+    </script>
+</body>
+</html>
